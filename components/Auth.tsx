@@ -79,7 +79,7 @@ const Auth: React.FC<AuthProps> = ({ onLogin, onBack, notify }) => {
         const now = Date.now();
         const validAccounts = accounts.filter(a => {
           if (!a.savedAt) return false;
-          return now - a.savedAt < 3 * 60 * 1000; // 3 minutes
+          return now - a.savedAt < 30 * 60 * 1000; // 30 minutes
         });
 
         // Update state to keep timer running
@@ -428,7 +428,7 @@ const Auth: React.FC<AuthProps> = ({ onLogin, onBack, notify }) => {
                           {acc.savedAt && (
                             <p className="text-[8px] font-black text-blue-500 uppercase tracking-widest mt-1">
                               {(() => {
-                                const remaining = 3 * 60 * 1000 - (Date.now() - acc.savedAt);
+                                const remaining = 30 * 60 * 1000 - (Date.now() - acc.savedAt);
                                 if (remaining <= 0) return 'Expired';
                                 if (remaining < 60000) return `Expires in ${Math.ceil(remaining / 1000)}s`;
                                 return `Expires in ${Math.ceil(remaining / 60000)}m`;
