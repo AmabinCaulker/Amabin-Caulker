@@ -98,6 +98,7 @@ const Dashboard: React.FC<DashboardProps> = ({ user, onNavigate, notify, systemV
               <p className="text-slate-500 font-bold uppercase text-[10px] tracking-[0.2em] mt-1">Operational Hub: {user?.district}</p>
            </div>
            <div className="flex gap-3">
+              <button onClick={() => onNavigate(AppView.THREAT_MATRIX)} className="px-6 py-3 bg-rose-600 text-white rounded-xl font-black text-[10px] uppercase tracking-widest shadow-xl shadow-rose-500/20 hover:bg-rose-700 transition-all">Threat Matrix</button>
               <button onClick={() => onNavigate(AppView.SURVEILLANCE_REGISTRY)} className="px-6 py-3 bg-brand-primary text-white rounded-xl font-black text-[10px] uppercase tracking-widest shadow-xl shadow-brand-glow hover:bg-brand-secondary transition-all">Registry Queue</button>
               <button onClick={() => onNavigate(AppView.TASKS)} className="px-6 py-3 border border-slate-200 text-slate-600 rounded-xl font-black text-[10px] uppercase tracking-widest hover:bg-white transition-all">My Operations</button>
            </div>
@@ -227,8 +228,14 @@ const Dashboard: React.FC<DashboardProps> = ({ user, onNavigate, notify, systemV
             </div>
          </div>
          <div className="flex gap-3">
+            <button onClick={() => onNavigate(AppView.THREAT_MATRIX)} className="px-6 py-3 bg-rose-600 text-white rounded-xl font-black text-[10px] uppercase tracking-widest shadow-xl shadow-rose-500/20 hover:bg-rose-700 transition-all">Threat Matrix</button>
             <button onClick={() => onNavigate(AppView.ADMIN_PANEL)} className="px-6 py-3 bg-slate-900 dark:bg-blue-700 text-white rounded-xl font-black text-[10px] uppercase tracking-widest shadow-xl hover:bg-brand-primary transition-all">Identity Core</button>
-            <button onClick={() => window.print()} className="px-6 py-3 border border-slate-200 dark:border-slate-800 text-slate-400 dark:text-slate-500 rounded-xl font-black text-[10px] uppercase tracking-widest hover:bg-slate-50 dark:hover:bg-slate-800 transition-all">Briefing PDF</button>
+            <button onClick={() => {
+              notify("Generating Strategic Briefing...", "success");
+              setTimeout(() => window.print(), 1000);
+            }} className="px-6 py-3 border border-slate-200 dark:border-slate-800 text-slate-400 dark:text-slate-500 rounded-xl font-black text-[10px] uppercase tracking-widest hover:bg-slate-50 dark:hover:bg-slate-800 transition-all flex items-center">
+               <i className="fa-solid fa-file-pdf mr-2"></i> Download Strategic Briefing
+            </button>
          </div>
       </header>
 
@@ -266,7 +273,12 @@ const Dashboard: React.FC<DashboardProps> = ({ user, onNavigate, notify, systemV
                    <div className="p-8 bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700 rounded-[2.5rem]">
                       <h4 className="text-[10px] font-black text-brand-primary uppercase tracking-widest mb-6">Tactical Strategy</h4>
                       <p className="text-sm italic text-slate-800 dark:text-slate-200 leading-relaxed mb-6">"{intelligenceReport.strategicAdvice}"</p>
-                      <button onClick={() => onNavigate(AppView.TRENDS)} className="text-brand-primary font-black text-[10px] uppercase tracking-widest hover:underline">View Trend Analytics <i className="fa-solid fa-chart-line ml-1"></i></button>
+                      <div className="flex flex-col sm:flex-row gap-4">
+                         <button onClick={() => onNavigate(AppView.TRENDS)} className="text-brand-primary font-black text-[10px] uppercase tracking-widest hover:underline">View Trend Analytics <i className="fa-solid fa-chart-line ml-1"></i></button>
+                         <button onClick={() => notify("Deployment Authorized for " + activeDistrict, "success")} className="ml-auto px-6 py-3 bg-emerald-600 text-white rounded-xl font-black text-[10px] uppercase tracking-widest shadow-lg shadow-emerald-500/20 hover:bg-emerald-700 transition-all">
+                            Authorize Deployment
+                         </button>
+                      </div>
                    </div>
                 </div>
               ) : (
@@ -284,8 +296,8 @@ const Dashboard: React.FC<DashboardProps> = ({ user, onNavigate, notify, systemV
                  <i className="fa-solid fa-shield-halved text-brand-primary mr-3"></i> System Vitals
               </h3>
               <div className="space-y-8 relative z-10 flex-1">
-                 <div className="p-6 bg-white/5 border border-white/10 rounded-3xl">
-                    <p className="text-[10px] font-black text-slate-500 uppercase mb-4 tracking-widest">Network Stability</p>
+                 <div onClick={() => onNavigate(AppView.TRENDS)} className="p-6 bg-white/5 border border-white/10 rounded-3xl cursor-pointer hover:bg-white/10 transition-all group">
+                    <p className="text-[10px] font-black text-slate-500 uppercase mb-4 tracking-widest group-hover:text-brand-primary transition-colors">Network Stability</p>
                     <div className="flex items-end justify-between mb-2">
                        <span className="text-3xl font-black">{systemVitals?.stability || '99.8'}%</span>
                        <span className="text-[10px] font-black text-brand-primary">SECURE</span>
@@ -296,12 +308,12 @@ const Dashboard: React.FC<DashboardProps> = ({ user, onNavigate, notify, systemV
                  </div>
                  
                  <div className="grid grid-cols-2 gap-4">
-                    <div className="p-5 bg-white/5 border border-white/10 rounded-2xl">
-                       <p className="text-[8px] font-black text-slate-500 uppercase mb-1">Active Nodes</p>
+                    <div onClick={() => onNavigate(AppView.ADMIN_PANEL)} className="p-5 bg-white/5 border border-white/10 rounded-2xl cursor-pointer hover:bg-white/10 transition-all group">
+                       <p className="text-[8px] font-black text-slate-500 uppercase mb-1 group-hover:text-brand-primary transition-colors">Active Nodes</p>
                        <p className="text-lg font-black">{systemVitals?.activeUsers || '12'}</p>
                     </div>
-                    <div className="p-5 bg-white/5 border border-white/10 rounded-2xl">
-                       <p className="text-[8px] font-black text-slate-500 uppercase mb-1">IO Latency</p>
+                    <div onClick={() => onNavigate(AppView.TRENDS)} className="p-5 bg-white/5 border border-white/10 rounded-2xl cursor-pointer hover:bg-white/10 transition-all group">
+                       <p className="text-[8px] font-black text-slate-500 uppercase mb-1 group-hover:text-brand-primary transition-colors">IO Latency</p>
                        <p className="text-lg font-black text-emerald-400">{systemVitals?.latency || '42'}ms</p>
                     </div>
                  </div>

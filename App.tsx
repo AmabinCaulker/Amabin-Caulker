@@ -19,6 +19,7 @@ import NewsPage from './components/NewsPage';
 import NewsMaker from './components/NewsMaker';
 import Notifications from './components/Notifications';
 import Profile from './components/Profile';
+import ThreatMatrix from './components/ThreatMatrix';
 
 export const recordAuditAction = (user: User, action: string, details?: string) => {
   const newLog: AuditEntry = {
@@ -202,6 +203,8 @@ const App: React.FC = () => {
         );
       case AppView.SUPPORT:
         return <SupportCenter user={currentUser} />;
+      case AppView.THREAT_MATRIX:
+        return <ThreatMatrix user={currentUser} notify={addToast} onNavigate={handleNavigate} />;
       default:
         return <Dashboard user={currentUser} onNavigate={handleNavigate} notify={addToast} />;
     }
@@ -243,7 +246,7 @@ const App: React.FC = () => {
       )}
 
       {/* Floating Support Actions */}
-      {currentUser && currentView !== AppView.SUPPORT && (
+      {currentUser && currentUser.role !== UserRole.ADMIN && currentView !== AppView.SUPPORT && (
         <div className="fixed bottom-8 right-8 flex flex-col items-end space-y-4 z-[100]">
           {/* WhatsApp Quick Link */}
           <a 

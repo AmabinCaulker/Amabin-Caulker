@@ -16,6 +16,20 @@ async function startServer() {
 
   // In-memory "Database" for demo purposes
   const users: any[] = [];
+  
+  // Pre-populate with default admin for demo
+  const adminPassword = await bcrypt.hash("password123", 10);
+  users.push({
+    id: "USR-ADMIN",
+    name: "Dr. Alpha Bah (Admin)",
+    email: "admin@gov.sl",
+    password: adminPassword,
+    role: "ADMIN",
+    district: "Western Area Urban",
+    status: "Active",
+    joinedAt: new Date().toISOString()
+  });
+
   const resetCodes = new Map<string, { code: string, expires: number }>();
   const sentEmails: Array<{ to: string, subject: string, body: string, timestamp: string }> = [];
 
@@ -88,12 +102,12 @@ async function startServer() {
     const user = users.find(u => u.email === email);
 
     if (!user) {
-      return res.status(401).json({ error: "Invalid email address" });
+      return res.status(401).json({ error: "invalid email address" });
     }
 
     const isPasswordCorrect = await bcrypt.compare(password, user.password);
     if (!isPasswordCorrect) {
-      return res.status(401).json({ error: "Invalid password" });
+      return res.status(401).json({ error: "invalid password" });
     }
 
     const { password: _, ...userWithoutPassword } = user;

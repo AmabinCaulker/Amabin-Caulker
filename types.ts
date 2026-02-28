@@ -99,7 +99,8 @@ export enum AppView {
   AI_BUDDY = 'AI_BUDDY',
   NEWS = 'NEWS',
   NEWS_MANAGEMENT = 'NEWS_MANAGEMENT',
-  PROFILE = 'PROFILE'
+  PROFILE = 'PROFILE',
+  THREAT_MATRIX = 'THREAT_MATRIX'
 }
 
 export type LabStatus = 'Not Required' | 'Pending Collection' | 'Sample Collected' | 'Resulted - Positive' | 'Resulted - Negative';

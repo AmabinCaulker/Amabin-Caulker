@@ -28,6 +28,7 @@ const Sidebar: React.FC<SidebarProps> = ({ currentView, onNavigate, onLogout, is
     { id: AppView.AI_BUDDY, label: 'Health Buddy', icon: 'fa-face-smile-wink', publicOnly: true },
     { id: AppView.REPORT_SUBMISSION, label: 'New Report', icon: 'fa-file-medical', permission: Permission.CREATE_REPORTS },
     { id: AppView.SURVEILLANCE_REGISTRY, label: 'Surveillance', icon: 'fa-database', permission: Permission.VIEW_REPORTS },
+    { id: AppView.THREAT_MATRIX, label: 'Threat Matrix', icon: 'fa-biohazard', permission: Permission.VIEW_REPORTS },
     { id: AppView.MAP, label: 'National Map', icon: 'fa-map-location-dot', permission: Permission.VIEW_MAP },
     { id: AppView.TRENDS, label: 'Analytics', icon: 'fa-chart-pie', permission: Permission.VIEW_TRENDS },
     { id: AppView.TASKS, label: 'Operations', icon: 'fa-list-check', badge: '5', permission: Permission.MANAGE_TASKS },
