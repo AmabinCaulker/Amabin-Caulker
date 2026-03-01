@@ -299,7 +299,7 @@ const Tasks: React.FC<TasksProps> = ({ user, notify }) => {
 
       {/* Dispatch Modal */}
       {showCreateModal && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-6 bg-slate-900/60 backdrop-blur-md animate-in fade-in duration-300">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-6 bg-slate-900/60 animate-in fade-in duration-300">
            <div className="bg-white w-full max-w-lg rounded-[3rem] shadow-3xl overflow-hidden animate-in zoom-in-95 duration-300">
               <form onSubmit={handleCreateTask}>
                 <div className="p-10 border-b border-slate-100 flex items-center justify-between">

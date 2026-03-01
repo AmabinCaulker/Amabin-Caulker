@@ -331,7 +331,7 @@ const Auth: React.FC<AuthProps> = ({ onLogin, onBack, notify }) => {
           className="w-full h-full object-cover opacity-15"
           referrerPolicy="no-referrer"
         />
-        <div className="absolute inset-0 bg-slate-50/40 backdrop-blur-[2px]"></div>
+        <div className="absolute inset-0 bg-slate-50"></div>
       </div>
       {/* Background Glassmorphism Blobs */}
       <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
@@ -367,12 +367,18 @@ const Auth: React.FC<AuthProps> = ({ onLogin, onBack, notify }) => {
       <div className="hidden lg:flex w-[40%] bg-[#0f172a] p-16 flex-col justify-between relative overflow-hidden">
         <div className="absolute inset-0 z-0">
            <img 
-             src="https://wallpapers.com/images/featured/healthcare-pictures-oco8w27tkw40cp90.jpg" 
+             src={
+               formData.role === UserRole.HEALTH_WORKER 
+                 ? "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=1920&q=80"
+                 : formData.role === UserRole.ADMIN
+                 ? "https://images.unsplash.com/photo-1454165833767-027ffea9e41b?auto=format&fit=crop&w=1920&q=80"
+                 : "https://wallpapers.com/images/featured/healthcare-pictures-oco8w27tkw40cp90.jpg"
+             } 
              alt="Healthcare" 
-             className="w-full h-full object-cover opacity-30 grayscale"
+             className={`w-full h-full object-cover transition-all duration-1000 ${formData.role === UserRole.HEALTH_WORKER ? 'opacity-80' : 'opacity-30 grayscale'}`}
              referrerPolicy="no-referrer"
            />
-           <div className="absolute inset-0 bg-slate-900/60"></div>
+           <div className={`absolute inset-0 ${formData.role === UserRole.HEALTH_WORKER ? 'bg-slate-900/20' : 'bg-slate-900/60'}`}></div>
            <div className="absolute top-[-10%] right-[-10%] w-[600px] h-[600px] rounded-full bg-blue-500/10 blur-[120px]"></div>
            <div className="absolute bottom-[-10%] left-[-10%] w-[600px] h-[600px] rounded-full bg-emerald-500/10 blur-[120px]"></div>
         </div>
@@ -401,7 +407,7 @@ const Auth: React.FC<AuthProps> = ({ onLogin, onBack, notify }) => {
       </div>
 
       {/* Main Content Area */}
-      <div className="flex-1 flex flex-col items-center justify-center p-8 lg:p-16 bg-white/40 backdrop-blur-xl overflow-y-auto relative z-10 border-l border-white/10">
+      <div className="flex-1 flex flex-col items-center justify-center p-8 lg:p-16 bg-white overflow-y-auto relative z-10 border-l border-slate-100">
         <div className="w-full max-w-md py-12">
           
           {isPickMode ? (

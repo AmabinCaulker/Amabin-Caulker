@@ -15,12 +15,18 @@ const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
   ];
 
   return (
-    <div className="min-h-screen bg-slate-50 overflow-x-hidden relative">
-      {/* Background Glassmorphism Blobs */}
-      <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
-        <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-blue-400/20 rounded-full blur-[120px] animate-pulse"></div>
-        <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-emerald-400/20 rounded-full blur-[120px] animate-pulse" style={{ animationDelay: '2s' }}></div>
-        <div className="absolute top-[40%] left-[60%] w-[30%] h-[30%] bg-indigo-400/10 rounded-full blur-[100px] animate-pulse" style={{ animationDelay: '4s' }}></div>
+    <div className="min-h-screen bg-slate-950 overflow-x-hidden relative">
+      {/* Background Image with Overlay */}
+      <div className="fixed inset-0 z-0">
+        <img 
+          src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=1920&q=80" 
+          alt="Medical Background" 
+          className="w-full h-full object-cover opacity-40 transition-all duration-1000"
+          referrerPolicy="no-referrer"
+        />
+        <div className="absolute inset-0 bg-gradient-to-br from-slate-950/60 via-slate-950/40 to-slate-950/70"></div>
+        <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-blue-500/10 rounded-full blur-[120px] animate-pulse"></div>
+        <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-emerald-500/10 rounded-full blur-[120px] animate-pulse" style={{ animationDelay: '2s' }}></div>
       </div>
 
       {/* Brand Navbar */}
@@ -54,18 +60,18 @@ const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
 
       {/* Hero: Resilience & Security */}
       <section className="relative min-h-screen flex items-center px-8 pt-20">
-        <div className="absolute inset-0 z-0 opacity-20 vigilance-pattern pointer-events-none"></div>
+        <div className="absolute inset-0 z-0 vigilance-pattern opacity-5 pointer-events-none"></div>
         <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-20 items-center relative z-10">
           <div className="space-y-10">
              <div className="inline-flex items-center space-x-3 bg-blue-50 border border-blue-100 px-4 py-2 rounded-full">
                 <span className="w-2 h-2 bg-blue-600 rounded-full animate-pulse"></span>
                 <span className="text-[10px] font-black uppercase tracking-[0.2em] text-blue-700">Live Surveillance Network</span>
              </div>
-             <h1 className="text-6xl lg:text-8xl font-black text-slate-900 leading-[0.9] tracking-tight">
+             <h1 className="text-6xl lg:text-8xl font-black text-white leading-[0.9] tracking-tight">
                Built for <br />
                <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-emerald-500">Resilience.</span>
              </h1>
-             <p className="text-xl text-slate-500 font-medium max-w-lg leading-relaxed">
+             <p className="text-xl text-slate-400 font-medium max-w-lg leading-relaxed">
                Securing the health of our nation through integrated detection, rapid response, and community-led vigilance.
              </p>
              <div className="flex flex-col sm:flex-row gap-5 pt-4">
@@ -119,7 +125,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
       </section>
 
       {/* Brand Stats Section */}
-      <section className="py-24 px-8 bg-slate-900/90 backdrop-blur-lg relative overflow-hidden">
+      <section className="py-24 px-8 bg-slate-950/30 backdrop-blur-xl relative overflow-hidden border-y border-white/5">
         <div className="absolute inset-0 vigilance-pattern-dark opacity-10"></div>
         <div className="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-12 relative z-10">
           {stats.map((stat, i) => (
@@ -140,7 +146,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
                   { title: "Rapid Response", icon: "fa-bolt-lightning", color: "amber", desc: "Automated alert pipelines ensuring a sub-24hr field verification cycle." },
                   { title: "Localized Trust", icon: "fa-hand-holding-heart", color: "emerald", desc: "Bilingual AI interfaces bridging the gap between clinical data and the people." }
                ].map((v, i) => (
-                  <div key={i} className="bg-white/40 backdrop-blur-xl p-12 rounded-[3.5rem] border border-white/20 hover:border-blue-200 transition-all shadow-sm group">
+                  <div key={i} className="bg-white/5 backdrop-blur-xl p-12 rounded-[3.5rem] border border-white/10 hover:border-blue-500/50 transition-all shadow-2xl group">
                      <div className={`w-16 h-16 rounded-2xl flex items-center justify-center text-2xl mb-10 transition-transform group-hover:scale-110 shadow-lg ${
                         v.color === 'blue' ? 'bg-blue-600 text-white' : 
                         v.color === 'amber' ? 'bg-amber-500 text-white' : 
@@ -148,8 +154,8 @@ const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
                      }`}>
                         <i className={`fa-solid ${v.icon}`}></i>
                      </div>
-                     <h3 className="text-2xl font-black text-slate-900 mb-4">{v.title}</h3>
-                     <p className="text-slate-500 font-medium leading-relaxed">{v.desc}</p>
+                     <h3 className="text-2xl font-black text-white mb-4">{v.title}</h3>
+                     <p className="text-slate-400 font-medium leading-relaxed">{v.desc}</p>
                   </div>
                ))}
             </div>
@@ -157,7 +163,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
       </section>
 
       {/* Brand Footer */}
-      <footer className="py-20 px-8 bg-emerald-950 text-center">
+      <footer className="py-20 px-8 bg-slate-950/60 backdrop-blur-xl text-center border-t border-white/5">
         <div className="max-w-2xl mx-auto space-y-8">
            <div className="flex items-center justify-center space-x-3 text-emerald-400/50 mb-10">
               <i className="fa-solid fa-virus-shield text-2xl"></i>

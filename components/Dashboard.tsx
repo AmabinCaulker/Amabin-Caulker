@@ -45,7 +45,7 @@ const Dashboard: React.FC<DashboardProps> = ({ user, onNavigate, notify, systemV
   if (isPublic) {
     return (
       <div className="space-y-10 animate-in fade-in duration-700">
-        <section className="bg-white/40 dark:bg-slate-900/40 backdrop-blur-xl rounded-[3rem] p-10 lg:p-16 relative overflow-hidden border border-white/20 dark:border-white/10 shadow-xl transition-colors">
+        <section className="bg-white dark:bg-slate-900 rounded-[3rem] p-10 lg:p-16 relative overflow-hidden border border-slate-100 dark:border-slate-800 shadow-xl transition-colors">
           <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl -mr-32 -mt-32"></div>
           <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-12">
             <div className="max-w-xl">
@@ -74,7 +74,7 @@ const Dashboard: React.FC<DashboardProps> = ({ user, onNavigate, notify, systemV
             { title: "Health Alerts", desc: "View verified bulletins for your area", icon: "fa-newspaper", color: "text-sky-500", action: () => onNavigate(AppView.NEWS) },
             { title: "Get Support", desc: "Call 117 or contact our help desk", icon: "fa-phone-volume", color: "text-indigo-500", action: () => onNavigate(AppView.SUPPORT) }
           ].map((card, i) => (
-            <div key={i} onClick={card.action} className="bg-white/40 dark:bg-slate-900/40 backdrop-blur-lg p-8 flex flex-col items-start rounded-[2.5rem] border border-white/20 dark:border-white/10 shadow-sm hover:shadow-xl transition-all cursor-pointer group">
+            <div key={i} onClick={card.action} className="bg-white dark:bg-slate-900 p-8 flex flex-col items-start rounded-[2.5rem] border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all cursor-pointer group">
                <div className={`w-14 h-14 rounded-2xl bg-brand-bg dark:bg-slate-800 flex items-center justify-center text-2xl mb-6 ${card.color}`}>
                   <i className={`fa-solid ${card.icon}`}></i>
                </div>
@@ -88,10 +88,12 @@ const Dashboard: React.FC<DashboardProps> = ({ user, onNavigate, notify, systemV
     );
   }
 
+  const cardClass = "bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 shadow-sm";
+
   // --- HEALTH WORKER INTERFACE ---
   if (isHealthWorker) {
     return (
-      <div className="space-y-10 animate-in fade-in duration-700">
+      <div className="space-y-10 animate-in fade-in duration-700 relative">
         <header className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
            <div>
               <h2 className="text-4xl font-black text-slate-900 tracking-tight">Clinical Surveillance</h2>
@@ -111,7 +113,7 @@ const Dashboard: React.FC<DashboardProps> = ({ user, onNavigate, notify, systemV
              { label: 'Verified Cases', value: dbReports.filter(r => r.status === 'Verified').length, icon: 'fa-check-double', color: 'text-emerald-500' },
              { label: 'Team Ready', value: '14 Responders', icon: 'fa-user-nurse', color: 'text-indigo-500' },
            ].map((stat, i) => (
-             <div key={i} className="card-friendly p-8 border-l-4 border-l-brand-primary">
+             <div key={i} className={`${cardClass} p-8 border-l-4 border-l-brand-primary`}>
                 <div className="flex items-center justify-between mb-4">
                   <div className={`w-10 h-10 rounded-xl flex items-center justify-center bg-brand-bg ${stat.color}`}>
                     <i className={`fa-solid ${stat.icon}`}></i>
@@ -126,9 +128,9 @@ const Dashboard: React.FC<DashboardProps> = ({ user, onNavigate, notify, systemV
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
            <div className="lg:col-span-2 space-y-8">
-              <div className="bg-white dark:bg-slate-900 rounded-[3rem] border border-slate-100 dark:border-slate-800 shadow-sm overflow-hidden">
-                 <div className="p-10 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
-                    <h3 className="text-xl font-black text-slate-900 dark:text-white">Recent Citizen Reports</h3>
+              <div className={`${cardClass} rounded-[3rem] overflow-hidden`}>
+                 <div className="p-10 border-b border-white/10 flex items-center justify-between">
+                    <h3 className="text-xl font-black text-white">Recent Citizen Reports</h3>
                     <button onClick={() => onNavigate(AppView.SURVEILLANCE_REGISTRY)} className="text-brand-primary font-black text-[10px] uppercase tracking-widest hover:underline">View All Registry <i className="fa-solid fa-arrow-right ml-1"></i></button>
                  </div>
                  <div className="p-0">
@@ -166,9 +168,9 @@ const Dashboard: React.FC<DashboardProps> = ({ user, onNavigate, notify, systemV
                  </div>
               </div>
 
-              <div className="bg-white dark:bg-slate-900 rounded-[3rem] border border-slate-100 dark:border-slate-800 shadow-sm overflow-hidden">
-                 <div className="p-10 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
-                    <h3 className="text-xl font-black text-slate-900 dark:text-white">District Incident Map</h3>
+              <div className={`${cardClass} rounded-[3rem] overflow-hidden`}>
+                 <div className="p-10 border-b border-white/10 flex items-center justify-between">
+                    <h3 className="text-xl font-black text-white">District Incident Map</h3>
                     <div className="flex items-center space-x-2">
                        <div className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></div>
                        <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Syncing with field units...</span>
@@ -183,7 +185,7 @@ const Dashboard: React.FC<DashboardProps> = ({ user, onNavigate, notify, systemV
               </div>
            </div>
 
-           <div className="bg-slate-900 rounded-[3rem] p-10 text-white shadow-2xl flex flex-col">
+           <div className={`${cardClass} p-10 text-white flex flex-col rounded-[3rem]`}>
               <div className="flex items-center justify-between mb-8">
                  <h3 className="text-xl font-black flex items-center">
                     <i className="fa-solid fa-satellite-dish text-emerald-400 mr-3"></i> Live Feed
@@ -241,7 +243,7 @@ const Dashboard: React.FC<DashboardProps> = ({ user, onNavigate, notify, systemV
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <div className="lg:col-span-2 space-y-8">
-           <div className="bg-white/40 dark:bg-slate-900/40 backdrop-blur-xl rounded-[3rem] p-10 border border-white/20 dark:border-white/10 shadow-sm relative overflow-hidden transition-colors">
+           <div className="bg-white dark:bg-slate-900 rounded-[3rem] p-10 border border-slate-100 dark:border-slate-800 shadow-sm relative overflow-hidden transition-colors">
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8 mb-12">
                  <div>
                     <h3 className="text-2xl font-black tracking-tight mb-2 dark:text-white">Regional Intelligence Scanner</h3>
@@ -290,7 +292,7 @@ const Dashboard: React.FC<DashboardProps> = ({ user, onNavigate, notify, systemV
         </div>
 
         <div className="space-y-8">
-           <div className="bg-slate-900/80 backdrop-blur-xl rounded-[3rem] p-10 text-white shadow-2xl relative overflow-hidden h-full flex flex-col border border-white/10">
+           <div className="bg-slate-900 rounded-[3rem] p-10 text-white shadow-2xl relative overflow-hidden h-full flex flex-col border border-white/10">
               <div className="absolute top-0 right-0 w-64 h-64 bg-brand-primary/10 rounded-full blur-3xl -mr-32 -mt-32"></div>
               <h3 className="text-xl font-black mb-10 flex items-center relative z-10">
                  <i className="fa-solid fa-shield-halved text-brand-primary mr-3"></i> System Vitals

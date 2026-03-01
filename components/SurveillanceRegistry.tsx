@@ -112,6 +112,8 @@ const SurveillanceRegistry: React.FC<RegistryProps> = ({ user, notify }) => {
   };
 
   const canManageCases = user?.role === UserRole.HEALTH_WORKER || user?.role === UserRole.ADMIN;
+  const isHealthWorker = user?.role === UserRole.HEALTH_WORKER;
+  const cardClass = "bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 shadow-sm";
 
   return (
     <div className="space-y-8 animate-in slide-in-from-bottom-4 duration-500">
@@ -146,7 +148,7 @@ const SurveillanceRegistry: React.FC<RegistryProps> = ({ user, notify }) => {
         </div>
       </div>
 
-      <div className="bg-white dark:bg-slate-900 rounded-[3rem] border border-slate-100 dark:border-slate-800 shadow-sm overflow-hidden transition-colors">
+      <div className={`${cardClass} rounded-[3rem] overflow-hidden transition-colors`}>
         <div className="p-8 border-b border-slate-100 dark:border-slate-800 bg-slate-50/30 dark:bg-slate-800/30 flex items-center justify-between">
             <h3 className="text-lg font-black text-slate-900 dark:text-white">Live Intake Feed</h3>
             <div className="flex items-center space-x-4">
@@ -173,7 +175,7 @@ const SurveillanceRegistry: React.FC<RegistryProps> = ({ user, notify }) => {
                 <tr 
                   key={report.id} 
                   onClick={() => setSelectedCase(report)}
-                  className={`group cursor-pointer hover:bg-slate-50/50 dark:hover:bg-slate-800/50 transition-all ${selectedCase?.id === report.id ? 'bg-indigo-50/50 dark:bg-indigo-900/20' : ''}`}
+                  className={`group cursor-pointer transition-all hover:bg-slate-50/50 dark:hover:bg-slate-800/50 ${selectedCase?.id === report.id ? 'bg-indigo-50/50 dark:bg-indigo-900/20' : ''}`}
                 >
                   <td className="px-10 py-6">
                     <span className="text-sm font-black text-slate-900 dark:text-white group-hover:text-indigo-600 transition-colors">{report.id}</span>
@@ -221,7 +223,7 @@ const SurveillanceRegistry: React.FC<RegistryProps> = ({ user, notify }) => {
 
        {/* Case Intelligence Modal */}
       {selectedCase && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-6 bg-slate-900/60 backdrop-blur-md animate-in fade-in duration-300">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-6 bg-slate-900/60 animate-in fade-in duration-300">
            <div className="bg-white dark:bg-slate-900 w-full max-w-2xl rounded-[3rem] shadow-3xl overflow-hidden animate-in zoom-in-95 duration-300 max-h-[90vh] overflow-y-auto custom-scrollbar transition-colors">
               <div className="relative">
                  <div className={`h-48 bg-gradient-to-br from-slate-900 to-indigo-900 flex items-center justify-center relative overflow-hidden`}>
@@ -229,7 +231,7 @@ const SurveillanceRegistry: React.FC<RegistryProps> = ({ user, notify }) => {
                         {[...Array(20)].map((_, i) => <i key={i} className={`fa-solid fa-virus-shield text-4xl m-4`}></i>)}
                     </div>
                     <div className="text-center relative z-10">
-                        <div className={`px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-[9px] font-black uppercase tracking-widest mb-4 inline-block`}>
+                        <div className="px-4 py-1.5 rounded-full bg-slate-800 border border-slate-700 text-white text-[9px] font-black uppercase tracking-widest mb-4 inline-block">
                            Secure National Record
                         </div>
                         <h3 className="text-4xl font-black text-white tracking-tight">{selectedCase.id}</h3>
@@ -237,7 +239,7 @@ const SurveillanceRegistry: React.FC<RegistryProps> = ({ user, notify }) => {
                  </div>
                  <button 
                    onClick={() => setSelectedCase(null)}
-                   className="absolute top-6 right-6 w-10 h-10 bg-white/20 backdrop-blur-md border border-white/20 rounded-full text-white hover:bg-white hover:text-slate-900 transition-all flex items-center justify-center z-20"
+                   className="absolute top-6 right-6 w-10 h-10 bg-slate-800 border border-slate-700 rounded-full text-white hover:bg-white hover:text-slate-900 transition-all flex items-center justify-center z-20"
                  >
                     <i className="fa-solid fa-xmark"></i>
                  </button>

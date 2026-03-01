@@ -48,8 +48,8 @@ const Sidebar: React.FC<SidebarProps> = ({ currentView, onNavigate, onLogout, is
   const filteredAdminItems = adminItems.filter(item => !item.permission || hasPermission(item.permission));
 
   return (
-    <aside className={`fixed top-0 left-0 h-full ${sidebarBg}/80 backdrop-blur-2xl text-white transition-all duration-500 z-50 flex flex-col ${isOpen ? 'w-64' : 'w-20'} shadow-2xl border-r border-white/5`}>
-      <div className="p-6 flex items-center justify-between border-b border-white/5 bg-black/10 backdrop-blur-sm">
+    <aside className={`fixed top-0 left-0 h-full ${sidebarBg} text-white transition-all duration-500 z-50 flex flex-col ${isOpen ? 'w-64' : 'w-20'} shadow-2xl border-r border-white/5`}>
+      <div className="p-6 flex items-center justify-between border-b border-white/5 bg-black/10">
         <div className={`flex items-center space-x-4 ${!isOpen && 'hidden'}`}>
           <div className={`${accentColor} w-10 h-10 rounded-2xl shadow-lg flex items-center justify-center animate-pulse-soft`}>
              <i className="fa-solid fa-heart-pulse text-white text-lg"></i>

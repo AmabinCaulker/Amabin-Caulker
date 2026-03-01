@@ -18,7 +18,7 @@ const Header: React.FC<HeaderProps> = ({ user, onNavigate, notify, unreadCount =
   const accentBg = isAdmin ? 'bg-slate-900' : isHealthWorker ? 'bg-sky-600' : 'bg-emerald-600';
 
   return (
-    <header className="h-20 bg-slate-900/90 backdrop-blur-xl border-b border-white/10 px-8 flex items-center justify-between sticky top-0 z-40 transition-all">
+    <header className="h-20 bg-slate-900 border-b border-white/10 px-8 flex items-center justify-between sticky top-0 z-40 transition-all">
       <div className="flex-1 max-w-xl">
         <div className="relative group">
           <span className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
