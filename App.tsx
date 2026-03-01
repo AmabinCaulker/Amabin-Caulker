@@ -1,5 +1,6 @@
 
 import React, { useState, useEffect } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { User, UserRole, AppView, Permission, AuditEntry, SystemNotification } from './types';
 import Auth from './components/Auth';
 import Dashboard from './components/Dashboard';
@@ -285,6 +286,7 @@ const App: React.FC = () => {
           </div>
         ))}
       </div>
+      <Analytics />
     </div>
   );
 };
